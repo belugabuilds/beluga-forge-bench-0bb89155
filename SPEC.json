@@ -1,0 +1,22 @@
+{
+  "title": "Forge Bench",
+  "one_liner": "A client-side dashboard for designing, tracking, and comparing agentic LLM workflow experiments with guardrail configurations.",
+  "problem_statement": "Developers running self-hosted LLMs on consumer hardware have no lightweight tool to plan and track guardrail configurations across agentic workflow experiments. Comparing retry strategies, step enforcement rules, and context management settings across multiple runs is tedious without a structured log. Forge Bench gives practitioners a scratchpad-style workspace to document configs, record pass/fail outcomes, and surface performance deltas at a glance.",
+  "target_user": "ML engineers and hobbyists self-hosting open-weight LLMs (e.g., 7B–13B models) who are iterating on agentic tool-calling pipelines and want to track which guardrail settings improve reliability.",
+  "features": [
+    "Experiment Builder: Create named experiment cards with fields for model name, parameter count, guardrail settings (retry nudges on/off, step enforcement level, VRAM context limit), and a free-text notes field — all saved to localStorage.",
+    "Run Logger: For each experiment, log individual runs with a pass/fail/partial outcome, a numeric success-rate percentage, and a timestamp — enabling a per-experiment history list that persists across sessions.",
+    "Comparison View: Select two or more experiments side-by-side in a diff-style table that highlights differences in guardrail config fields and aggregates their average success rates, making it easy to see which settings drive reliability gains."
+  ],
+  "non_goals": [
+    "No actual LLM integration or API calls — this is a manual logging and tracking tool only.",
+    "No cloud sync, user accounts, or shared workspaces — data lives entirely in the browser.",
+    "No automated eval harness execution or benchmark running — users enter results from their own runs."
+  ],
+  "technical_constraints": [
+    "Client-side only — no backend, no API routes, no server-side rendering beyond static Next.js export.",
+    "localStorage persistence — all experiments and run logs are serialized to and read from localStorage.",
+    "No authentication — the app is fully open and single-user by design.",
+    "Built as a single-page Next.js app using React for state management and Tailwind CSS for all styling."
+  ]
+}
